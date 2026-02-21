@@ -3,52 +3,115 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Montreal's premier destination for rare Pokémon trading cards, sealed booster boxes, and premium collectibles. Authenticated, graded, and ready for your collection." />
+  <meta property="og:title" content="PokéStop MTL — Trading Cards & Collectibles" />
+  <meta property="og:description" content="Montreal's premier destination for rare Pokémon trading cards, sealed booster boxes, and premium collectibles." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_CA" />
+  <meta property="og:locale:alternate" content="fr_CA" />
+  <link rel="icon" href="pokeball.svg" type="image/svg+xml" />
   <title>PokéStop MTL — Trading Cards & Collectibles</title>
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- JSON-LD structured data will be injected here -->
+  <script type="application/ld+json" id="structured-data-container"></script>
 </head>
 <body>
   <!-- Navbar -->
-  <nav class="navbar">
-    <div class="container navbar-inner">
-      <a href="#" class="logo" data-nav-logo><img src="img/pokeball.svg" alt="" class="logo-img" width="36" height="36" /> PokéStop <span class="accent">MTL</span></a>
-      <div class="nav-links">
-        <a href="#"><span data-i18n="nav.home">Home</span></a>
-        <a href="#shop"><span data-i18n="nav.shop">Shop</span></a>
-        <a href="#pokemon-cards"><span data-i18n="nav.pokemon_cards">Cards</span></a>
-        <a href="#account"><span data-i18n="nav.account">Account</span></a>
-      </div>
-      <div class="nav-actions">
-        <button type="button" class="search-toggle" aria-label="Search"><svg class="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></button>
-        <button type="button" class="lang-btn"><svg class="icon-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> <span class="lang-label">FR</span></button>
-        <a href="#cart" class="cart-link"><svg class="icon-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cart-badge" id="cart-badge" style="display:none">0</span></a>
-        <button type="button" class="menu-toggle" aria-label="Menu"><span class="menu-icon-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></span><span class="menu-icon-close" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span></button>
+  <header class="sticky top-0 z-50 w-full shadow-sm transition-all duration-300 site-header">
+    <!-- Container -->
+    <div class="header-inner container mx-auto px-4 md:px-6 flex items-center justify-between">
+      
+      <!-- 1. Left: Logo -->
+      <a href="#" class="group flex items-center gap-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500" aria-label="PokéStop MTL Home">
+        <!-- Pokeball Spin Animation on Hover -->
+        <img src="pokeball.svg" alt="" aria-hidden="true" class="w-8 h-8 transition-transform duration-500 ease-out group-hover:rotate-180">
+        <span class="font-extrabold text-xl tracking-tight text-gray-900">
+          PokéStop <span class="text-red-500">MTL</span>
+        </span>
+      </a>
+
+      <!-- 2. Center: Desktop Navigation -->
+      <!-- Hidden on mobile (max-md:hidden), flex on desktop -->
+      <nav class="hidden md:flex items-center gap-8 h-full" aria-label="Main Navigation">
+        <!-- Shopify-style Animated Underline Links -->
+        <a href="#" class="relative h-full flex items-center text-sm font-medium text-gray-700 hover:text-black after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-red-500 after:scale-x-0 after:origin-right hover:after:scale-x-100 hover:after:origin-left after:transition-transform after:duration-300 after:ease-out">
+          <span data-i18n="nav.home">Home</span>
+        </a>
+        
+        <a href="#shop" class="relative h-full flex items-center text-sm font-medium text-gray-700 hover:text-black after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-red-500 after:scale-x-0 after:origin-right hover:after:scale-x-100 hover:after:origin-left after:transition-transform after:duration-300 after:ease-out">
+          <span data-i18n="nav.shop">Shop</span>
+        </a>
+        
+        <a href="#about" class="relative h-full flex items-center text-sm font-medium text-gray-700 hover:text-black after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-red-500 after:scale-x-0 after:origin-right hover:after:scale-x-100 hover:after:origin-left after:transition-transform after:duration-300 after:ease-out">
+          <span data-i18n="nav.about">About</span>
+        </a>
+        
+        <a href="#faq" class="relative h-full flex items-center text-sm font-medium text-gray-700 hover:text-black after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-red-500 after:scale-x-0 after:origin-right hover:after:scale-x-100 hover:after:origin-left after:transition-transform after:duration-300 after:ease-out">
+          <span data-i18n="nav.faq">FAQ</span>
+        </a>
+        
+        <a href="#account" class="relative h-full flex items-center text-sm font-medium text-gray-700 hover:text-black after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-red-500 after:scale-x-0 after:origin-right hover:after:scale-x-100 hover:after:origin-left after:transition-transform after:duration-300 after:ease-out">
+          <span data-i18n="nav.account">Account</span>
+        </a>
+      </nav>
+
+      <!-- 3. Right: Actions & Tools -->
+      <div class="flex items-center gap-2 sm:gap-4">
+        
+        <!-- Cart Button -->
+        <a href="#cart" aria-label="Shopping cart" class="relative p-2 text-gray-600 hover:text-red-500 hover:bg-gray-100 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <!-- Notification Badge -->
+          <span id="cart-badge" aria-live="polite" aria-atomic="true" class="absolute top-0 right-0 flex items-center justify-center w-4 h-4 text-xs font-bold text-white bg-red-500 rounded-full translate-x-1 -translate-y-1 border border-white" style="display:none">
+            0
+          </span>
+        </a>
+
+        <!-- Language Toggle -->
+        <button type="button" id="lang-btn" aria-label="Current language: English, switch to French" class="hidden sm:flex items-center gap-1.5 p-2 text-sm font-medium text-gray-600 hover:text-red-500 hover:bg-gray-100 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span class="lang-label">FR</span>
+        </button>
+
+        <!-- Mobile Menu Toggle (Hidden on Desktop) -->
+        <button type="button" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden p-2 text-gray-600 hover:text-red-500 hover:bg-gray-100 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+          <!-- Open Icon -->
+          <svg class="w-6 h-6 menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <!-- Close Icon (Hidden by default in your JS logic) -->
+          <svg class="w-6 h-6 menu-icon-close hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+
       </div>
     </div>
-    <div class="search-bar hidden" id="search-bar">
-      <div class="container">
-        <div class="search-wrap">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-          <input type="text" id="search-input" placeholder="" />
-        </div>
-      </div>
-    </div>
-    <div class="gold-line"></div>
-  </nav>
+  </header>
 
   <!-- Mobile menu -->
-  <div class="mobile-menu" id="mobile-menu">
-    <div class="backdrop" id="menu-backdrop"></div>
+  <div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Main navigation" aria-hidden="true">
     <div class="panel">
       <a href="#"><span data-i18n="nav.home">Home</span></a>
       <a href="#shop"><span data-i18n="nav.shop">Shop</span></a>
-      <a href="#pokemon-cards"><span data-i18n="nav.pokemon_cards">Cards</span></a>
-      <a href="#account"><span data-i18n="nav.account">Account</span></a>
       <a href="#about"><span data-i18n="nav.about">About</span></a>
-      <a href="#contact"><span data-i18n="nav.contact">Contact</span></a>
+      <a href="#account"><span data-i18n="nav.account">Account</span></a>
       <a href="#faq"><span data-i18n="nav.faq">FAQ</span></a>
+      <a href="#contact"><span data-i18n="nav.contact">Contact</span></a>
     </div>
   </div>
 
@@ -62,37 +125,16 @@
             <p class="hero-desc" data-i18n="hero.desc">Rare Pokémon cards, sealed booster boxes, and premium collectibles. Authenticated, graded, and ready for your collection.</p>
             <div class="hero-btns">
               <a href="#shop" class="btn-primary hero-btn-explore"> <span data-i18n="hero.cta">Explore the Collection</span> <svg class="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-              <a href="#mystery-packs" class="btn-outline hero-btn-mystery"><span data-i18n="hero.cta2">Mystery Packs</span></a>
             </div>
           </div>
-          <div class="hero-image" aria-hidden="true">
-            <img src="img/image.png" alt="PokéStop MTL — Trading Cards & Collectibles" width="800" height="auto" loading="eager" />
+          <div class="hero-image hero-pack-wrap" aria-label="Booster pack — hover to preview">
+            <img class="hero-pack-img" src="images/booster-pack.png" alt="PokéStop Montréal booster pack — Charizard &amp; Mewtwo, 3 additional game cards" width="400" height="400" loading="eager" />
+            <video class="hero-pack-video" src="images/ezgif-633e9cb55a49ad2f.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video>
           </div>
         </div>
       </div>
     </section>
-    <section class="trust-bar" aria-label="Why shop with us">
-      <div class="container">
-        <div class="trust-grid">
-          <div class="trust-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            <span data-i18n="trust.authenticated">Authenticated</span>
-          </div>
-          <div class="trust-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <span data-i18n="trust.graded">Professionally Graded</span>
-          </div>
-          <div class="trust-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            <span data-i18n="trust.secure">Secure Checkout</span>
-          </div>
-          <div class="trust-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-            <span data-i18n="trust.quality">Premium Quality</span>
-          </div>
-        </div>
-      </div>
-    </section>
+
     <section class="section">
       <div class="container">
         <div class="section-header">
@@ -103,16 +145,6 @@
           <a href="#shop" class="view-all"><span data-i18n="featured.view_all">View All</span> <svg class="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
         </div>
         <div class="product-grid" id="featured-products"></div>
-      </div>
-    </section>
-    <section class="section mystery-section">
-      <div class="container">
-        <div class="section-header section-header-center">
-          <h2 data-i18n="mystery.title">Mystery Packs</h2>
-          <p data-i18n="mystery.subtitle" class="mystery-subtitle">Test your luck</p>
-          <div class="mystery-divider"></div>
-        </div>
-        <div class="mystery-grid" id="mystery-packs-home"></div>
       </div>
     </section>
     <section class="section section-alt">
@@ -131,21 +163,9 @@
 
   <!-- Page: Shop -->
   <div id="page-shop" class="page">
-    <div class="container" style="padding-top:5rem;padding-bottom:5rem">
-      <div class="shop-header">
-        <div>
-          <h1 data-i18n="shop.title">Shop</h1>
-          <p class="results" id="shop-results-count">0 results</p>
-        </div>
-        <div class="shop-toolbar">
-          <select id="shop-sort">
-            <option value="newest" data-i18n-opt="shop.sort.newest">Newest</option>
-            <option value="price_low" data-i18n-opt="shop.sort.price_low">Price: Low to High</option>
-            <option value="price_high" data-i18n-opt="shop.sort.price_high">Price: High to Low</option>
-            <option value="name" data-i18n-opt="shop.sort.name">Name A-Z</option>
-          </select>
-          <button type="button" class="filter-toggle-mobile" id="filter-toggle-mobile" aria-label="Filters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></button>
-        </div>
+    <div class="container page-padding shop-page-container">
+      <div class="shop-title-wrap">
+        <h1 data-i18n="shop.title" class="text-h1-standard shop-title">Shop</h1>
       </div>
       <div class="shop-layout">
         <aside class="shop-sidebar" id="shop-sidebar">
@@ -157,6 +177,17 @@
           <div id="filter-condition" class="filter-section"></div>
         </aside>
         <div class="shop-main">
+          <div class="shop-header">
+            <div class="shop-toolbar">
+              <select id="shop-sort">
+                <option value="newest" data-i18n-opt="shop.sort.newest">Newest</option>
+                <option value="price_low" data-i18n-opt="shop.sort.price_low">Price: Low to High</option>
+                <option value="price_high" data-i18n-opt="shop.sort.price_high">Price: High to Low</option>
+                <option value="name" data-i18n-opt="shop.sort.name">Name A-Z</option>
+              </select>
+              <button type="button" class="filter-toggle-mobile" id="filter-toggle-mobile" aria-label="Filters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></button>
+            </div>
+          </div>
           <div id="shop-no-results" class="shop-no-results" style="display:none"><p data-i18n="shop.no_results">No products found</p><button type="button" data-i18n="shop.clear_filters">Clear Filters</button></div>
           <div class="product-grid" id="shop-grid"></div>
         </div>
@@ -164,40 +195,16 @@
     </div>
   </div>
 
-  <!-- Page: Pokemon Cards -->
-  <div id="page-pokemon-cards" class="page">
-    <section class="page-hero">
-      <div class="bg"><img src="https://images.unsplash.com/photo-1633356122544-f134220a6fb9?w=1920&q=80" alt="" /><div class="overlay"></div></div>
-      <div class="container"><h1 data-i18n="cat.pokemon_cards">Pokémon Cards</h1><p data-i18n="cat.pokemon_cards_desc">Singles, holos, and ultra-rare pulls</p></div>
-    </section>
-    <section class="section"><div class="container"><div class="product-grid" id="pokemon-cards-grid"></div></div></section>
-  </div>
-
-  <!-- Page: Mystery Packs -->
-  <div id="page-mystery-packs" class="page">
-    <section class="page-hero">
-      <div class="bg"><img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=1920&q=80" alt="" /><div class="overlay"></div></div>
-      <div class="container"><h1 data-i18n="mystery.title">Mystery Packs</h1><p data-i18n="mystery.subtitle">Test your luck</p></div>
-    </section>
-    <section class="section">
-      <div class="container">
-        <div class="how-it-works vault-card rounded-lg">
-          <h2 id="how-it-works-title">How It Works</h2>
-          <div class="how-steps" id="how-it-works-steps"></div>
-        </div>
-        <div class="product-grid" id="mystery-packs-grid"></div>
-      </div>
-    </section>
-  </div>
-
   <!-- Page: About -->
   <div id="page-about" class="page">
-    <section class="page-hero">
-      <div class="bg"><img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=1920&q=80" alt="" /><div class="overlay"></div></div>
-      <div class="container"><h1 data-i18n="about.title">About PokéStop MTL</h1><p data-i18n="about.subtitle">Your trusted source for premium trading cards</p></div>
-    </section>
+    <div class="container container-narrow page-padding">
+      <div class="header-centered">
+        <h1 data-i18n="about.title" class="text-h1-standard">About Us</h1>
+        <p data-i18n="about.subtitle">Your trusted source for premium trading cards</p>
+      </div>
+    </div>
     <section class="section">
-      <div class="container" style="max-width:56rem">
+      <div class="container container-medium">
         <div class="about-story-grid">
           <div><h2 data-i18n="about.story_title" style="color:var(--accent);margin-bottom:1rem">Our Story</h2><p data-i18n="about.story" style="color:var(--text-dark);line-height:1.6">Born from a passion for collecting&hellip;</p></div>
           <div><h2 data-i18n="about.mission_title" style="color:var(--accent);margin-bottom:1rem">Our Mission</h2><p data-i18n="about.mission" style="color:var(--text-dark);line-height:1.6">To provide collectors with a trustworthy marketplace.</p></div>
@@ -206,7 +213,7 @@
     </section>
     <section class="section section-alt">
       <div class="container">
-        <h2 data-i18n="about.values_title" style="text-align:center;font-size:1.875rem;margin-bottom:3rem">Our Values</h2>
+        <h2 data-i18n="about.values_title" class="text-h2-section" style="text-align:center;margin-bottom:2.5rem">Our Values</h2>
         <div class="values-grid" id="about-values"></div>
       </div>
     </section>
@@ -214,20 +221,36 @@
 
   <!-- Page: Contact -->
   <div id="page-contact" class="page">
-    <div class="container" style="padding-top:5rem;padding-bottom:5rem;max-width:64rem">
-      <div style="text-align:center;margin-bottom:3rem">
-        <h1 data-i18n="contact.title" style="font-size:2.25rem">Contact Us</h1>
-        <p data-i18n="contact.subtitle" style="color:var(--text-soft);margin-top:0.75rem;font-size:1.125rem">Have a question?</p>
+    <div class="container container-wide page-padding">
+      <div class="header-centered">
+        <h1 data-i18n="contact.title" class="text-h1-standard">Contact Us</h1>
+        <p data-i18n="contact.subtitle">Have a question?</p>
       </div>
       <div class="contact-grid">
         <div class="vault-card rounded-lg form-card">
-          <form id="contact-form">
+          <form id="contact-form" aria-label="Contact form" novalidate>
             <div class="form-row">
-              <div><label data-i18n="contact.name">Name</label><input type="text" required /></div>
-              <div><label data-i18n="contact.email">Email</label><input type="email" required /></div>
+              <div>
+                <label for="contact-name" data-i18n="contact.name">Name</label>
+                <input type="text" id="contact-name" name="name" required aria-required="true" aria-invalid="false" aria-describedby="contact-name-error" />
+                <span id="contact-name-error" class="error-message" role="alert" aria-live="polite"></span>
+              </div>
+              <div>
+                <label for="contact-email" data-i18n="contact.email">Email</label>
+                <input type="email" id="contact-email" name="email" required aria-required="true" aria-invalid="false" aria-describedby="contact-email-error" />
+                <span id="contact-email-error" class="error-message" role="alert" aria-live="polite"></span>
+              </div>
             </div>
-            <div><label data-i18n="contact.subject">Subject</label><input type="text" required /></div>
-            <div><label data-i18n="contact.message">Message</label><textarea required rows="6"></textarea></div>
+            <div>
+              <label for="contact-subject" data-i18n="contact.subject">Subject</label>
+              <input type="text" id="contact-subject" name="subject" required aria-required="true" aria-invalid="false" aria-describedby="contact-subject-error" />
+              <span id="contact-subject-error" class="error-message" role="alert" aria-live="polite"></span>
+            </div>
+            <div>
+              <label for="contact-message" data-i18n="contact.message">Message</label>
+              <textarea id="contact-message" name="message" required rows="6" aria-required="true" aria-invalid="false" aria-describedby="contact-message-error"></textarea>
+              <span id="contact-message-error" class="error-message" role="alert" aria-live="polite"></span>
+            </div>
             <button type="submit" class="btn-primary" data-i18n="contact.send">Send Message</button>
           </form>
         </div>
@@ -238,10 +261,10 @@
 
   <!-- Page: FAQ -->
   <div id="page-faq" class="page">
-    <div class="container" style="padding-top:5rem;padding-bottom:5rem;max-width:48rem">
-      <div style="text-align:center;margin-bottom:3rem">
-        <h1 data-i18n="faq.title" style="font-size:2.25rem">FAQ</h1>
-        <p data-i18n="faq.subtitle" style="color:var(--text-soft);margin-top:0.75rem">Everything you need to know</p>
+    <div class="container container-narrow page-padding">
+      <div class="header-centered">
+        <h1 data-i18n="faq.title" class="text-h1-standard">FAQ</h1>
+        <p data-i18n="faq.subtitle">Everything you need to know</p>
       </div>
       <div id="faq-list"></div>
     </div>
@@ -251,41 +274,132 @@
   <div id="page-cart" class="page">
     <div id="cart-empty" class="cart-empty" style="display:none">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-      <h1 data-i18n="cart.title">Cart</h1>
+      <h1 data-i18n="cart.title" class="text-h1-standard">Cart</h1>
       <p data-i18n="cart.empty">Your cart is empty</p>
       <a href="#shop" class="btn-primary" data-i18n="cart.continue">Continue Shopping</a>
     </div>
-    <div id="cart-content" style="display:none">
-      <div class="container" style="padding-top:5rem;padding-bottom:5rem">
-        <h1 data-i18n="cart.title" style="font-size:1.875rem;margin-bottom:2rem">Shopping Cart</h1>
-        <div class="cart-layout">
-          <div id="cart-items"></div>
-          <div class="vault-card rounded-lg cart-summary" id="cart-summary">
-            <h2 id="cart-summary-title" data-i18n="order_summary">Order Summary</h2>
-            <div id="cart-summary-lines"></div>
-            <button type="button" class="btn-primary checkout-btn" id="cart-checkout" data-i18n="cart.checkout">Proceed to Checkout</button>
-            <p class="free-ship" data-i18n="cart.free_shipping">Free shipping on orders over $100</p>
-            <a href="#shop" style="display:block;text-align:center;margin-top:0.75rem;font-size:0.875rem;color:var(--accent)" data-i18n="cart.continue">Continue Shopping</a>
-          </div>
+    <div id="cart-content" class="block bg-white min-h-screen" style="display:none">
+      <!-- Container with max-width and responsive padding -->
+      <div class="container mx-auto px-4 md:px-6 py-8 md:py-12 max-w-7xl">
+        
+        <!-- Cart Header -->
+        <header class="mb-8 md:mb-10 text-left">
+          <h1 data-i18n="cart.title" class="text-3xl md:text-4xl font-extrabold tracking-tight text-gray-900">
+            Shopping Cart
+          </h1>
+        </header>
+
+        <!-- Cart Layout: 1 Column on Mobile, 2 Columns on Large Screens -->
+        <div class="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start">
+          
+          <!-- 1. Left Side: Cart Items List -->
+          <section id="cart-items" class="w-full lg:w-2/3 flex flex-col gap-4 md:gap-6" aria-label="Items in your cart">
+            <!-- Cart items will be dynamically inserted here by JavaScript -->
+          </section>
+
+          <!-- 2. Right Side: Order Summary -->
+          <aside class="w-full lg:w-1/3">
+            <!-- Sticky container so it stays in view while scrolling through a long cart -->
+            <div id="cart-summary" class="sticky top-24 bg-gray-50 rounded-3xl p-6 md:p-8 border border-gray-200">
+              
+              <h2 id="cart-summary-title" data-i18n="order_summary" class="text-xl font-bold text-gray-900 mb-6">
+                Order Summary
+              </h2>
+              
+              <!-- Cost Breakdown Lines -->
+              <div id="cart-summary-lines" class="flex flex-col gap-3 text-sm md:text-base">
+                <!-- Summary lines will be dynamically inserted here by JavaScript -->
+              </div>
+
+              <!-- Checkout Action -->
+              <button type="button" id="cart-checkout" data-i18n="cart.checkout" class="w-full mt-6 bg-red-600 hover:bg-red-700 active:bg-red-800 text-white font-bold py-4 px-6 rounded-xl transition-all shadow-md hover:shadow-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-red-200 flex items-center justify-center gap-2">
+                Proceed to Checkout
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path></svg>
+              </button>
+
+              <!-- Trust / Promo Badge -->
+              <p class="mt-4 flex items-center justify-center gap-2 text-sm font-medium text-green-700 bg-green-50 py-2 px-3 rounded-lg border border-green-100" data-i18n="cart.free_shipping">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"></path></svg>
+                Free shipping on orders over $100
+              </p>
+
+              <!-- Back to shopping -->
+              <a href="#shop" class="group block mt-6 text-center text-sm font-semibold text-gray-500 hover:text-red-600 transition-colors" data-i18n="cart.continue">
+                <span class="inline-block relative after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-red-600 after:scale-x-0 group-hover:after:scale-x-100 after:transition-transform after:origin-left">
+                  Continue Shopping
+                </span>
+              </a>
+
+            </div>
+          </aside>
+
         </div>
       </div>
     </div>
   </div>
 
+  <!-- Page: Wishlist -->
+  <div id="page-wishlist" class="page">
+    <div class="container page-padding">
+      <div class="shop-header">
+        <div>
+          <h1 data-i18n="wishlist.title" class="text-h1-standard">My Wishlist</h1>
+          <p class="results" id="wishlist-results-count">0 items</p>
+        </div>
+      </div>
+      <div id="wishlist-empty" class="shop-no-results" style="display:none">
+        <p data-i18n="wishlist.empty">Your wishlist is empty</p>
+        <a href="#shop" class="btn-primary" data-i18n="wishlist.browse">Browse Products</a>
+      </div>
+      <div class="product-grid" id="wishlist-grid"></div>
+    </div>
+  </div>
+
   <!-- Page: Account -->
   <div id="page-account" class="page">
-    <div class="container account-container" style="max-width:42rem">
+    <div class="container container-narrow account-container page-padding">
       <div class="account-header">
-        <div class="avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
-        <h1 data-i18n="account.title">My Account</h1>
+        <h1 data-i18n="account.title" class="text-h1-standard">My Account</h1>
+        <p class="account-header-desc" data-i18n="account.subtitle">Sign in or create an account to track orders, save your wishlist, and manage your collection.</p>
       </div>
-      <div class="vault-card rounded-lg account-form form-card">
-        <h2 data-i18n="account.login">Sign In</h2>
-        <div><label data-i18n="contact.email">Email</label><input type="email" placeholder="your@email.com" /></div>
-        <div><label id="password-label">Password</label><input type="password" placeholder="••••••••" /></div>
-        <div class="btn-row">
-          <button type="button" class="btn-primary" data-i18n="account.login">Sign In</button>
-          <button type="button" class="btn-outline" data-i18n="account.register">Create Account</button>
+      <div class="vault-card account-form-card">
+        <div class="account-tabs" role="tablist" aria-label="Account form">
+          <button type="button" class="account-tab active" role="tab" aria-selected="true" aria-controls="panel-signin" id="tab-signin" data-i18n="account.login">Sign In</button>
+          <button type="button" class="account-tab" role="tab" aria-selected="false" aria-controls="panel-register" id="tab-register" data-i18n="account.register">Create Account</button>
+        </div>
+        <div class="account-form form-card">
+          <!-- Sign In panel -->
+          <div id="panel-signin" class="account-panel active" role="tabpanel" aria-labelledby="tab-signin">
+            <h2 class="account-panel-title" data-i18n="account.login">Sign In</h2>
+            <div class="form-group">
+              <label for="account-email" data-i18n="contact.email">Email</label>
+              <input type="email" id="account-email" name="email" placeholder="your@email.com" aria-required="true" autocomplete="email" />
+            </div>
+            <div class="form-group">
+              <label for="account-password" id="password-label">Password</label>
+              <input type="password" id="account-password" name="password" placeholder="••••••••" aria-required="true" autocomplete="current-password" />
+              <a href="#" class="account-forgot" data-i18n="account.forgot_password">Forgot password?</a>
+            </div>
+            <button type="button" class="btn-primary account-submit" data-i18n="account.login">Sign In</button>
+          </div>
+          <!-- Register panel -->
+          <div id="panel-register" class="account-panel" role="tabpanel" aria-labelledby="tab-register" hidden>
+            <h2 class="account-panel-title" data-i18n="account.register">Create Account</h2>
+            <div class="form-group">
+              <label for="account-name" data-i18n="account.name">Full name</label>
+              <input type="text" id="account-name" name="name" placeholder="Jean Dupont" aria-required="true" autocomplete="name" />
+            </div>
+            <div class="form-group">
+              <label for="account-register-email" data-i18n="contact.email">Email</label>
+              <input type="email" id="account-register-email" name="email" placeholder="your@email.com" aria-required="true" autocomplete="email" />
+            </div>
+            <div class="form-group">
+              <label for="account-register-password" id="register-password-label">Password</label>
+              <input type="password" id="account-register-password" name="password" placeholder="••••••••" aria-required="true" autocomplete="new-password" minlength="8" />
+              <span class="form-hint" data-i18n="account.password_hint">At least 8 characters</span>
+            </div>
+            <button type="button" class="btn-primary account-submit" data-i18n="account.register">Create Account</button>
+          </div>
         </div>
       </div>
       <div class="account-sections" id="account-sections"></div>
@@ -294,10 +408,12 @@
 
   <!-- Page: Privacy Policy -->
   <div id="page-privacy" class="page">
-    <div class="container policy-page">
-      <h1>Privacy Policy</h1>
-      <p class="policy-updated">Last updated: February 2025</p>
-      <div class="policy-content">
+    <div class="container container-narrow page-padding">
+      <div class="header-centered">
+        <h1 class="text-h1-standard">Privacy Policy</h1>
+        <p class="policy-updated" style="margin-top: 0.75rem;">Last updated: February 2026</p>
+      </div>
+      <div class="policy-content" style="margin-top: 3rem;">
         <p>PokéStop MTL ("we", "our", or "us") is committed to protecting your privacy. This policy describes how we collect, use, and safeguard your information when you use our website and services.</p>
         <h2>Information We Collect</h2>
         <p>We may collect information you provide directly (name, email, shipping address, payment details when you place an order), information from your use of our site (IP address, device type, browsing behaviour), and cookies or similar technologies to improve your experience.</p>
@@ -320,10 +436,12 @@
 
   <!-- Page: Terms of Service -->
   <div id="page-terms" class="page">
-    <div class="container policy-page">
-      <h1>Terms of Service</h1>
-      <p class="policy-updated">Last updated: February 2025</p>
-      <div class="policy-content">
+    <div class="container container-narrow page-padding">
+      <div class="header-centered">
+        <h1 class="text-h1-standard">Terms of Service</h1>
+        <p class="policy-updated" style="margin-top: 0.75rem;">Last updated: February 2026</p>
+      </div>
+      <div class="policy-content" style="margin-top: 3rem;">
         <p>Welcome to PokéStop MTL. By accessing or using our website and services, you agree to these Terms of Service. Please read them carefully.</p>
         <h2>Acceptance</h2>
         <p>By placing an order, creating an account, or using our site, you confirm that you are at least the age of majority in your province and that you accept these terms.</p>
@@ -334,7 +452,7 @@
         <h2>Products & Descriptions</h2>
         <p>We strive to describe and depict products accurately. We do not warrant that product descriptions or images are error-free. Grading and condition descriptions reflect our best assessment at the time of listing.</p>
         <h2>Returns & Refunds</h2>
-        <p>Our return policy is set out separately. Mystery packs and certain sealed or graded items may be final sale. Refunds are processed in accordance with our policy and applicable law.</p>
+        <p>Our return policy is set out separately. Certain sealed or graded items may be final sale. Refunds are processed in accordance with our policy and applicable law.</p>
         <h2>Intellectual Property</h2>
         <p>All content on this site (logos, text, images, design) is owned by PokéStop MTL or its licensors. Trading card and character images may be trademarks of their respective owners. You may not copy or use our content without permission.</p>
         <h2>Limitation of Liability</h2>
@@ -348,10 +466,12 @@
 
   <!-- Page: Shipping Policy -->
   <div id="page-shipping" class="page">
-    <div class="container policy-page">
-      <h1>Shipping Policy</h1>
-      <p class="policy-updated">Last updated: February 2025</p>
-      <div class="policy-content">
+    <div class="container container-narrow page-padding">
+      <div class="header-centered">
+        <h1 class="text-h1-standard">Shipping Policy</h1>
+        <p class="policy-updated" style="margin-top: 0.75rem;">Last updated: February 2026</p>
+      </div>
+      <div class="policy-content" style="margin-top: 3rem;">
         <p>At PokéStop MTL we ship with care so your collectibles arrive safely. Please review the following shipping information.</p>
         <h2>Shipping Areas</h2>
         <p>We currently ship within Canada. Quebec and Ontario orders are our most common; we also ship to all other Canadian provinces and territories. International shipping may be offered in the future.</p>
@@ -376,10 +496,10 @@
 
   <!-- Page: 404 -->
   <div id="page-404" class="page">
-    <div class="container" style="padding-top:5rem;padding-bottom:5rem">
+    <div class="container page-padding">
       <div class="notfound">
         <span class="code">404</span>
-        <h1 id="notfound-title">Page Not Found</h1>
+        <h1 id="notfound-title" class="text-h1-standard">Page Not Found</h1>
         <p id="notfound-desc">The page you're looking for doesn't exist or has been moved.</p>
         <a href="#" class="btn-primary" id="notfound-back">Back to Home</a>
       </div>
@@ -388,33 +508,34 @@
 
   <!-- Footer -->
   <footer class="footer">
-    <div class="gold-line"></div>
     <div class="container">
       <div class="footer-grid">
         <div class="brand">
-          <span class="logo">PokéStop <span class="accent">MTL</span></span>
-          <p data-i18n="footer.desc">Montreal's premier destination for rare trading cards.</p>
-          <div class="contact-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> <span data-i18n="contact.address">Montreal, QC</span></div>
-          <div class="contact-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> <span data-i18n="contact.hours">Mon-Fri: 10am - 6pm</span></div>
+          <a href="#" class="footer-logo-link" aria-label="PokéStop MTL Home">
+            <img src="pokeball.svg" alt="" aria-hidden="true" class="footer-logo-img">
+            <span class="logo">PokéStop <span class="accent">MTL</span></span>
+          </a>
+          <div class="contact-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> <span data-i18n="contact.address">Montreal, QC, Canada</span></div>
+          <div class="contact-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> <span data-i18n="contact.hours">Mon-Fri: 10am - 6pm EST</span></div>
           <div class="contact-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> info@pokestopmtl.com</div>
         </div>
-        <div><h4 data-i18n="footer.quick_links">Quick Links</h4><ul id="footer-quick-links"></ul></div>
-        <div><h4 data-i18n="footer.categories">Categories</h4><ul id="footer-categories"></ul></div>
-        <div class="newsletter"><h4 data-i18n="footer.newsletter">Newsletter</h4><p data-i18n="footer.newsletter_desc">Get notified about new arrivals.</p><div class="newsletter-form"><input type="email" placeholder="" id="footer-email" /><button type="button" data-i18n="footer.subscribe">Subscribe</button></div><div class="toast" id="newsletter-toast" aria-live="polite" role="status"><span class="toast-text" id="newsletter-toast-text"></span></div></div>
+        <nav aria-label="Footer navigation - Quick Links"><h4 data-i18n="footer.quick_links">Quick Links</h4><ul id="footer-quick-links"></ul></nav>
+        <nav aria-label="Footer navigation - Categories"><h4 data-i18n="footer.categories">Categories</h4><ul id="footer-categories"></ul></nav>
+        <div class="newsletter"><h4 data-i18n="footer.newsletter">Newsletter</h4><p data-i18n="footer.newsletter_desc">Get notified about new arrivals and exclusive drops.</p><div class="newsletter-form"><label for="footer-email" class="sr-only">Email address</label><input type="email" placeholder="Enter your email" id="footer-email" aria-label="Newsletter email" data-i18n-placeholder="footer.email_placeholder" /><button type="button" data-i18n="footer.subscribe" aria-label="Subscribe to newsletter">Subscribe</button></div><div class="toast" id="newsletter-toast" aria-live="polite" role="status"><span class="toast-text" id="newsletter-toast-text"></span></div></div>
       </div>
-      <div class="footer-bottom"><div class="flex"><p>&copy; <span id="footer-year"></span> PokéStop MTL. <span data-i18n="footer.rights">All rights reserved.</span></p><div><a href="#privacy" class="footer-policy-link"><span data-i18n="footer.privacy">Privacy Policy</span></a><a href="#terms" class="footer-policy-link"><span data-i18n="footer.terms">Terms of Service</span></a><a href="#shipping" class="footer-policy-link"><span data-i18n="footer.shipping_policy">Shipping Policy</span></a></div></div></div>
+      <div class="footer-bottom"><div class="flex"><p>&copy; <span id="footer-year"></span> PokéStop MTL. <span data-i18n="footer.rights">All rights reserved.</span></p><nav aria-label="Legal links"><div><a href="#privacy" class="footer-policy-link"><span data-i18n="footer.privacy">Privacy Policy</span></a><a href="#terms" class="footer-policy-link"><span data-i18n="footer.terms">Terms of Service</span></a><a href="#shipping" class="footer-policy-link"><span data-i18n="footer.shipping_policy">Shipping Policy</span></a></div></nav></div></div>
     </div>
   </footer>
 
   <!-- Product detail popup (like marketplace) -->
   <div class="popup-overlay hidden" id="product-popup-overlay" aria-hidden="true">
-    <div class="popup product-popup" id="product-popup" role="dialog" aria-modal="true" aria-labelledby="product-popup-title">
-      <button type="button" class="popup-close" id="product-popup-close" aria-label="Close">&times;</button>
+    <div class="popup product-popup" id="product-popup" role="dialog" aria-modal="true" aria-labelledby="product-popup-title" aria-describedby="product-popup-price">
+      <button type="button" class="popup-close" id="product-popup-close" aria-label="Close product popup">&times;</button>
       <div class="popup-image-wrap">
         <img class="popup-image" id="product-popup-image" src="" alt="">
       </div>
       <div class="popup-body">
-        <h2 class="popup-title" id="product-popup-title"></h2>
+        <h2 class="popup-title" id="product-popup-title" tabindex="-1"></h2>
         <p class="popup-price" id="product-popup-price"></p>
         <p class="popup-status" id="product-popup-status"></p>
         <button type="button" class="popup-buy btn-primary" id="product-popup-buy"></button>
@@ -422,7 +543,18 @@
     </div>
   </div>
 
-  <script src="js/data.js"></script>
-  <script src="js/app.js"></script>
+  <!-- Skip to main content link for accessibility -->
+  <a href="#page-home" class="skip-link">Skip to main content</a>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      var wrap = document.querySelector('.hero-pack-wrap');
+      var video = document.querySelector('.hero-pack-video');
+      if (!wrap || !video) return;
+      wrap.addEventListener('mouseenter', function () { video.play().catch(function () {}); });
+      wrap.addEventListener('mouseleave', function () { video.pause(); video.currentTime = 0; });
+    })();
+  </script>
 </body>
 </html>
